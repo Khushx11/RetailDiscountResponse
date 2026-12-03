@@ -46,4 +46,4 @@ The [portfolio workflow](../.github/workflows/checks.yml) checks the bundled CSV
 
 Publisher permission covers the four bundled source CSVs. The full release is available through the publisher’s download form. Direct questions about further redistribution to Humatics Lab. [Publisher’s dataset page](https://humaticslab.github.io/forecasting/visuelle)
 
-The portfolio includes aggregate model results and redacted coursework materials. [Adelaide University Academic Integrity Policy](https://adelaide.edu.au/about/policies/academic-integrity-policy/)
+The portfolio includes aggregate model results and redacted coursework materials. [Adelaide University Academic Integrity Policy (Australia)](https://adelaide.edu.au/about/policies/academic-integrity-policy/)
