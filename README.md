@@ -21,11 +21,11 @@ For COMP5064, I built and evaluated models for forecasting next-week observed un
 
 Compare historical forecast errors and inspect how many weeks support a selected markdown. The demo uses published aggregates.
 
-[Watch the 14-second captioned walkthrough](https://raw.githubusercontent.com/Khushx11/RetailDiscountResponse/main/docs/demo/walkthrough.mp4)
+[Watch the 14-second captioned walkthrough of the earlier interface](https://raw.githubusercontent.com/Khushx11/RetailDiscountResponse/main/docs/demo/walkthrough.mp4)
 
-[![Fashion lookbook dashboard for Retail Discount Response](docs/demo/preview.png)](https://raw.githubusercontent.com/Khushx11/RetailDiscountResponse/main/docs/demo/walkthrough.mp4)
+![Current editorial dashboard for Retail Discount Response](docs/demo/preview.png)
 
-The fashion merchandising dashboard opens with the historical forecast comparison and an interactive markdown selector. Choose one of the seven tested markdowns to see the share of test contexts outside the validation threshold. The local checkpoint replay is a separate panel for exploring next-week unit forecasts for one product and store. The clothing display is illustrative and does not depict records from the dataset.
+Use **Forecasts** to compare four methods and **Historical coverage** to inspect the share of test contexts outside the validation threshold at each of the seven tested markdowns. **Markdown replay** shows the local archive requirement or opens the two-model chart with a keyboard-operable slider and a table of all 61 forecasts. The evaluation accordion links to the study figures and the reproduction panel lists both run commands. The apparel photo is illustrative.
 
 Run `python portfolio_demo.py` from the repository root and open http://127.0.0.1:8002. The aggregate mode uses the reported model comparisons and discount-support checks and runs with the Python standard library.
 
