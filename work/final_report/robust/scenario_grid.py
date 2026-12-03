@@ -9,7 +9,7 @@ import torch
 
 def replay():
     pipeline = study.p
-    columns = [*pipeline.NUM, *pipeline.CAT, "disc_prev", "forecast_date", "y"]
+    columns = [*pipeline.NUM, *pipeline.CAT, "disc_prev", "forecast_date", "y", "external_code"]
     rows = pd.read_parquet(
         study.ROOT / "out/features.parquet",
         columns=list(dict.fromkeys(columns)),
@@ -39,6 +39,8 @@ def replay():
     return {
         "forecast_date": str(context.forecast_date.iloc[0].date()),
         "observed_discount": historical,
+        "product": str(context.external_code.iloc[0]),
+        "store": str(context.retail.iloc[0]),
         "observed_units": float(context.y.iloc[0]),
         "forecast": [
             {"discount": percent, "tweedie": float(tree_result), "monotone": float(net_result)}

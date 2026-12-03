@@ -16,6 +16,8 @@ FILES = {
     "/": (ASSETS / "index.html", "text/html"),
     "/style.css": (ASSETS / "style.css", "text/css"),
     "/lookbook.webp": (ASSETS / "lookbook.webp", "image/webp"),
+    "/favicon.svg": (ASSETS / "favicon.svg", "image/svg+xml"),
+    "/replay-preview.svg": (ASSETS / "replay-preview.svg", "image/svg+xml"),
     "/app.js": (ASSETS / "app.js", "text/javascript"),
     "/figures/ablations.png": (FIGURES / "ablations.png", "image/png"),
     "/figures/response.png": (FIGURES / "response.png", "image/png"),
