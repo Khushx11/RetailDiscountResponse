@@ -177,10 +177,8 @@ function setMode(label) {
 function initialise(report) {
   const selected = models.map(([key]) => report.summary.find(row => row.model === key));
   const [leader, , , baseline] = selected;
-  $('strip-rows').textContent = format.format(report.rows);
-  $('strip-wape').textContent = percent(leader.wape);
   $('metrics').replaceChildren(
-    metric('Historical test size', format.format(report.rows), 'Product–store–week rows'),
+    metric('Historical test size', format.format(report.rows), 'One row per product, store and forecast week'),
     metric('Tweedie mean WAPE', percent(leader.wape), 'Mean across three seeds'),
     metric('Last-week baseline WAPE', percent(baseline.wape), 'Previous week’s observed sales')
   );

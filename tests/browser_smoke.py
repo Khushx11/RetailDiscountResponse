@@ -32,6 +32,10 @@ with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as server:
             page.keyboard.press("Enter")
             expect(page.locator("#performance")).to_be_focused()
             expect(page.locator("#metrics")).to_contain_text("405,992")
+            expect(page.get_by_text("405,992", exact=True)).to_have_count(1)
+            expect(page.locator(".study-strip")).to_contain_text("578,053")
+            expect(page.locator(".study-strip")).to_contain_text("191,305")
+            expect(page.locator(".photo-label")).to_have_text("Forecast weeks · Dec 2016 to Mar 2020")
             for label in ("67.48%", "69.50%", "72.92%", "97.31%"):
                 expect(page.locator("#models").get_by_text(label, exact=True)).to_be_visible()
             expect(page.locator("#models .fill").first).to_have_css("animation-name", "none")
@@ -39,7 +43,10 @@ with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as server:
             result = page.locator("#support-value")
             picker = page.get_by_label("Tested markdown")
             expect(picker.locator("option")).to_have_count(7)
-            for discount, share in [("60", "81.29%"), ("40", "43.07%"), ("0", "11.95%")]:
+            for discount, share in [
+                ("60", "81.29%"), ("50", "19.78%"), ("40", "43.07%"),
+                ("30", "13.61%"), ("20", "16.49%"), ("10", "21.85%"), ("0", "11.95%"),
+            ]:
                 picker.select_option(discount)
                 expect(result).to_have_text(share)
 
