@@ -25,7 +25,7 @@ Compare historical forecast errors and inspect how many weeks support a selected
 
 ![Current editorial dashboard for Retail Discount Response](docs/demo/preview.png)
 
-Use **Forecasts** to compare four methods and **Historical coverage** to inspect the share of test contexts outside the validation threshold at each of the seven tested markdowns. **Markdown replay** shows the local archive requirement or opens the two-model chart with a keyboard-operable slider and a table of all 61 forecasts. The evaluation accordion links to the study figures and the reproduction panel lists both run commands. The apparel photo is illustrative.
+Use **Forecasts** to compare four selected methods, including individual runs and seed ranges where applicable. **Historical coverage** plots the share of test contexts outside the validation threshold at each of the seven tested markdowns. **Markdown replay** shows the local archive requirement or opens the two-model chart with a keyboard-operable slider, a separate observed-sale marker and a table and CSV export of all 61 forecasts. The evaluation accordion links to the study figures and the reproduction panel lists both run commands. The apparel photo is illustrative.
 
 Run `python portfolio_demo.py` from the repository root and open http://127.0.0.1:8002. The aggregate mode uses the reported model comparisons and discount-support checks and runs with the Python standard library.
 
