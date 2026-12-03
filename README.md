@@ -21,9 +21,9 @@ For COMP5064, I built and evaluated models for forecasting next-week observed un
 
 Compare historical forecast errors and inspect how many weeks support a selected markdown. The demo uses published aggregates.
 
-[Watch the 14-second captioned walkthrough](https://raw.githubusercontent.com/Khushx11/retail-discount-response/main/docs/demo/walkthrough.mp4)
+[Watch the 14-second captioned walkthrough](https://raw.githubusercontent.com/Khushx11/RetailDiscountResponse/main/docs/demo/walkthrough.mp4)
 
-[![Fashion lookbook dashboard for Retail Discount Response](docs/demo/preview.png)](https://raw.githubusercontent.com/Khushx11/retail-discount-response/main/docs/demo/walkthrough.mp4)
+[![Fashion lookbook dashboard for Retail Discount Response](docs/demo/preview.png)](https://raw.githubusercontent.com/Khushx11/RetailDiscountResponse/main/docs/demo/walkthrough.mp4)
 
 The fashion merchandising dashboard opens with the historical forecast comparison and an interactive markdown selector. Choose one of the seven tested markdowns to see the share of test contexts outside the validation threshold. The local checkpoint replay is a separate panel for exploring next-week unit forecasts for one product and store. The clothing display is illustrative and does not depict records from the dataset.
 
