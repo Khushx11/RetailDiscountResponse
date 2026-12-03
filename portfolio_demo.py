@@ -3,6 +3,8 @@ import argparse
 import csv
 import hashlib
 import json
+from math import isclose
+from statistics import mean
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import subprocess
@@ -44,10 +46,21 @@ def payload(evidence=None):
          "outside": float(row["outside_validation_distance_share"])}
         for row in read_rows("joint_support.csv")
     ]
+    runs = read_rows("results.csv")
     summary = [
         {"model": row["model"], "wape": float(row["WAPE"]), "runs": int(row["runs"])}
         for row in read_rows("summary.csv")
     ]
+    for item in summary:
+        scores = [row for row in runs if row["model"] == item["model"]]
+        if len(scores) != item["runs"] or not isclose(
+            mean(float(row["WAPE"]) for row in scores), item["wape"], abs_tol=1e-12
+        ):
+            raise ValueError(f"Run-level WAPE disagrees with summary for {item['model']}.")
+        item["seed_scores"] = [
+            {"seed": int(float(row["seed"])), "wape": float(row["WAPE"])}
+            for row in scores if row["seed"]
+        ]
     verification = json.loads((RESULTS / "verification.json").read_text())
     scenarios = None
     if evidence is not None:
@@ -60,7 +73,7 @@ def payload(evidence=None):
         scenarios = json.loads(process.stdout)
     return {
         "rows": verification["test_rows"], "summary": summary, "support": support,
-        "scenarios": scenarios,
+        "scenarios": scenarios, "aggregate_checked": True,
     }
 
 
