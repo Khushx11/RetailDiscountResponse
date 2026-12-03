@@ -1,71 +1,173 @@
 # Retail Discount Response
 
-Khush Bhavin Maru · COMP5064 / PAIML2
+**Next-week fashion sales forecasting with markdown sensitivity and historical support checks.**
 
-This project forecasts the next week’s observed unit sales for a fashion product at a store after its first week on sale. It compares sales-history and seasonal features, start-of-week stock estimates and planned discounts across LightGBM, neural networks and simple baselines. A piecewise neural model constrains predicted sales to increase or stay flat as the supplied discount rises, with other inputs fixed.
+Project by Khush Bhavin Maru · COMP5064 / PAIML2.
 
+![Python](https://img.shields.io/badge/Python-forecasting-3E6F6A) ![LightGBM](https://img.shields.io/badge/LightGBM-Tweedie-6E1F2B) ![PyTorch](https://img.shields.io/badge/PyTorch-neural_models-85766D) ![HTML, CSS and JavaScript](https://img.shields.io/badge/HTML%2FCSS%2FJS-dashboard-51443F)
 
-## What the forecasting experiments answer
+[Dashboard](#dashboard) · [Results](#results) · [Reproduction](#reproduce)
 
-| Read this for | Evidence | Interpretation |
+**67.48% WAPE** on a chronological retrospective test. The dashboard compares model errors, checks historical markdown coverage and replays two fitted checkpoints. Markdown curves describe model response at fixed inputs.
+
+<img src="docs/demo/preview.png" width="760" alt="Retail Discount Response dashboard showing model comparison, markdown coverage and replay panels.">
+
+*The dashboard combines historical model comparison, markdown support checks and a local checkpoint replay.*
+
+The study forecasts next-week observed sales on **1,175,350 product–store–week rows**. LightGBM Tweedie had the lowest mean WAPE among the evaluated models at **67.48% on 405,992 retrospective test rows**, an improvement of **29.83 percentage points** over the last-week sales baseline. [Run-level results](docs/results/results.csv) · [Chronological evaluation protocol](docs/experiments.md)
+
+*The clothing photograph is illustrative and does not depict a dataset record.*
+
+## At a glance
+
+| Item | Detail |
+| --- | --- |
+| Task | Next-week observed unit sales |
+| Unit | Product–store–week |
+| Dataset | [VISUELLE 2.0 · Nuna Lie](datasets/visuelle2/) |
+| Feature table | 1,175,350 rows · 34 columns |
+| Chronological split | 578,053 training · 191,305 validation · 405,992 retrospective test |
+| Leading model in this comparison | LightGBM Tweedie |
+| Retrospective test WAPE | 67.48% · three-seed mean |
+| Last-week baseline WAPE | 97.31% |
+| Dashboard | Local browser app on port 8002 |
+
+## What the project answers
+
+| Question | Evidence | Interpretation |
 | --- | --- | --- |
-| Which model forecasts observed sales best? | [Historical test ranking](#results) | LightGBM Tweedie has the lowest mean WAPE in this comparison. |
-| How sensitive is performance to the input set? | [Feature ablation figure](docs/figures/ablations.png) | The removed-input runs test what the forecast can learn from less information. |
-| How does a model react to a different discount? | [Dashboard and support checks](#interview-dashboard) | The sweep shows prediction sensitivity at fixed inputs. Causal uplift remains unestimated. |
+| Which model forecasts observed sales most accurately? | [Historical ranking](#results) | LightGBM Tweedie had the lowest mean WAPE among the evaluated models. |
+| How sensitive is performance to the inputs? | [Feature ablations](docs/figures/ablations.png) | Retraining with stock or discount features removed changes forecast error. |
+| How does the model respond to a different markdown? | [61-point discount sweep](#checkpoint-replay) | Each curve measures fitted-model response at fixed inputs. Causal effects remain unestimated. |
 
-## My contribution
+Forecast error measures how closely predictions match recorded sales. Establishing how a markdown changes sales requires a separate causal study.
 
-For COMP5064, I built and evaluated models for forecasting next-week observed unit sales. The coursework covers the timing of forecast inputs, comparisons with historical sales baselines, and discount-sensitivity analysis with historical support checks. The published repository includes the corrected evaluation, input checksums, report and slides.
+## Dashboard
 
-## Interview dashboard
+The browser workspace shows the chronological split, four selected model results with per-seed WAPE, and the seven tested markdown coverage levels. It uses committed aggregates in a standard checkout. With the verified local archive, it adds a checkpoint replay with a slider, accessible values table and CSV export.
 
-Compare historical forecast errors and inspect how many weeks support a selected markdown. The demo uses published aggregates.
+<img src="docs/demo/forecast-coverage.png" width="900" alt="Forecast accuracy cards and model bars with seed ranges above the seven-level markdown coverage chart.">
 
-[Watch the 14-second captioned walkthrough of the earlier interface](https://raw.githubusercontent.com/Khushx11/RetailDiscountResponse/main/docs/demo/walkthrough.mp4)
+*Historical forecast comparison and markdown coverage in aggregate mode.*
 
-![Current editorial dashboard for Retail Discount Response](docs/demo/preview.png)
+<img src="docs/demo/locked-replay.png" width="520" alt="Locked replay card showing that the local evidence archive is required and linking to the reproduction guide.">
 
-Use **Forecasts** to compare four selected methods, including individual runs and seed ranges where applicable. **Historical coverage** plots the share of test contexts outside the validation threshold at each of the seven tested markdowns. **Markdown replay** shows the local archive requirement or opens the two-model chart with a keyboard-operable slider, a separate observed-sale marker and a table and CSV export of all 61 forecasts. The evaluation accordion links to the study figures and the reproduction panel lists both run commands. The apparel photo is illustrative.
+*The replay panel explains the archive requirement while the aggregate study remains available.*
 
-Run `python portfolio_demo.py` from the repository root and open http://127.0.0.1:8002. The aggregate mode uses the reported model comparisons and discount-support checks and runs with the Python standard library.
+Run the aggregate dashboard using the **Python standard library**, then open <http://127.0.0.1:8002>.
 
-With local access to the original evidence archive, install the modelling dependencies and launch:
+```bash
+python portfolio_demo.py
+```
 
-```sh
+Run the archive-backed mode from the same repository root:
+
+```bash
 python portfolio_demo.py --evidence /path/to/COMP5064_Evidence
 ```
 
-The dashboard verifies the [archive inputs](docs/results/replay.sha256) before loading two seed-zero checkpoints and evaluates them at 61 discount settings on the first historical test context with a recorded discount. It keeps the other inputs fixed. The observed sales and discount come from that historical context. The support chart describes a separate sample of 10,000 test contexts and covers seven tested levels. It should not be read as a support rating for the example. [Reproduction and access requirements](docs/reproduce.md)
+Replay checks the archive against [`replay.sha256`](docs/results/replay.sha256) before loading the checkpoints. [Earlier interface · 14 s walkthrough](https://raw.githubusercontent.com/Khushx11/RetailDiscountResponse/main/docs/demo/walkthrough.mp4)
 
 ## Results
 
-On 405,992 historical product–store–week rows, LightGBM Tweedie had the lowest mean WAPE among the evaluated models.
+<img src="docs/figures/wape-comparison.png" width="880" alt="Horizontal bar chart comparing WAPE across four forecasting methods, with LightGBM Tweedie lowest at 67.48%.">
 
-- **LightGBM Tweedie** · 67.48% WAPE
-- **Poisson MLP** · 69.50% WAPE
-- **Monotone piecewise network** · 72.92% WAPE
-- **Last-week baseline** · 97.31% WAPE
+*Four selected methods on the same 405,992-row retrospective test. The conservative-input run is included in the table below.*
 
-Model-family scores average three seeds. WAPE is the sum of absolute unit errors divided by the sum of observed units. The conservative-input tree scored 76.31% WAPE in a single run with target-week discount inputs and Google Trends removed.
+| Model | WAPE | Notes |
+| --- | ---: | --- |
+| **LightGBM Tweedie** | **67.48%** | Lowest mean WAPE · three-seed mean |
+| Poisson MLP | 69.50% | Neural baseline · three-seed mean |
+| Monotone piecewise network | 72.92% | Constrained markdown response · three-seed mean |
+| Last-week sales baseline | 97.31% | Deterministic reference |
+| Conservative-input tree | 76.31% | Single run · target-week discount inputs and Google Trends removed |
 
-![Forecast error after removing feature groups, and feature importance for the selected tree](docs/figures/ablations.png)
+**WAPE** divides total absolute forecast error by total observed units. A score of **67.48%** means about **67.5 units of summed absolute error per 100 units sold** across the retrospective test rows. LightGBM Tweedie improved on the last-week baseline by **29.83 percentage points**. [Full ranking and seed spread](docs/results/summary.csv) · [Individual runs](docs/results/results.csv)
 
-See [experiment notes](docs/experiments.md) for the split, feature availability, ablations, scenario figures and limitations. See [reproduction steps](docs/reproduce.md) for the environment, data inputs and commands.
+## Historical markdown coverage
 
-## Evaluation and reproduction boundaries
+<img src="docs/figures/markdown-coverage.png" width="880" alt="Bar chart of historical markdown coverage across seven discounts. The pattern is uneven and peaks at 81.29% outside the threshold at 60% off.">
 
-The reported WAPE scores come from a retrospective evaluation on the historical split. They estimate error in observed sales. Stock constraints and unavailable demand are outside the prediction target. The discount sweeps show how a fitted model's prediction changes with the supplied discount while holding other inputs fixed. Historical support varies across discount levels, and these predictions do not identify causal uplift or establish a pricing policy.
+*Share of sampled contexts outside the validation distance threshold at each supplied markdown.*
 
-The public dashboard and its automated checks exercise the aggregate evidence without the original archive. Checkpoint replay and model refitting follow separate procedures with additional inputs listed in the [reproduction guide](docs/reproduce.md).
+| Markdown | Share outside threshold |
+| --- | ---: |
+| 0% | 11.95% |
+| 10% | 21.85% |
+| 20% | 16.49% |
+| 30% | 13.61% |
+| 40% | 43.07% |
+| 50% | 19.78% |
+| **60%** | **81.29%** |
 
-## Dataset, presentation and report
+These percentages describe **10,000 sampled historical test contexts**. The individual replay case has no separate coverage estimate. At 60% off, substantially more contexts fall outside the threshold than at 10% off, so extrapolation beyond comparable history is more common. [Coverage data](docs/results/joint_support.csv) · [Coverage calculation](work/final_report/robust/support.py)
 
-- [VISUELLE 2.0 input CSVs](datasets/visuelle2/) and [verification steps](docs/reproduce.md#verify-the-source-csvs).
-- [Final report (PDF)](docs/materials/COMP5064-Final-Report.pdf).
-- [Presentation (PowerPoint)](docs/materials/COMP5064-Presentation.pptx). The visible talk reflects the final study. Hidden backup slides retain historical material.
+## Checkpoint replay
 
-## Credits
+<img src="docs/demo/replay.png" width="640" alt="Replay for product 5152 at store 18, with a separate observed sale marker at 0% and model forecasts of 1.48 and 2.28 units at the selected 30% markdown.">
 
-Coursework by Khush Bhavin Maru. The preserved source files were imported from the supplied final evidence snapshot. New repository packaging and documentation were prepared with Codex.
+*Two fitted models evaluated across 61 discount settings for one historical context.*
 
-Dataset from Humatics Lab and Nuna Lie. Cite Geri Skenderi, Christian Joppi, Matteo Denitto, Berniero Scarpa and Marco Cristani. *The Multi-Modal Universe of Fast-Fashion: The Visuelle 2.0 Benchmark*, CVPR Workshops, 2022, pp. 2241–2246. [Dataset and access form](https://humaticslab.github.io/forecasting/visuelle) · [Paper](https://openaccess.thecvf.com/content/CVPR2022W/CVFAD/html/Skenderi_The_Multi-Modal_Universe_of_Fast-Fashion_The_Visuelle_2.0_Benchmark_CVPRW_2022_paper.html)
+The replay uses **product 5152, store 18, week beginning 6 May 2019**. The historical record shows **one unit sold at 0% off**, marked by a separate diamond. At the default **30%** scenario, LightGBM Tweedie forecasts **1.48 units** and the monotone piecewise network forecasts **2.28 units**.
+
+The replay holds product, store and the other inputs fixed and re-scores both fitted checkpoints from **0% through 60%** in one-percentage-point increments. The plotted lines measure model sensitivity. Causal sales effects remain unestimated. [Replay implementation](work/final_report/robust/scenario_grid.py) · [Archive manifest](docs/results/replay.sha256)
+
+## Forecasting pipeline
+
+```mermaid
+flowchart LR
+    A["Source CSVs"] --> B["Build forecast-time features"]
+    B --> C["Split chronologically"]
+    C --> D["Train candidate models"]
+    D --> E["Select on validation"]
+    E --> F["Score the retrospective test"]
+    F --> G["Publish dashboard aggregates"]
+```
+
+*Data and model outputs flow from the source CSVs to the published dashboard.*
+
+- Exclude cross-store aggregates that could use later information.
+- Check that outcome windows separate cleanly at partition boundaries.
+- Estimate start-of-week stock from earlier sales and deliveries. Exclude realised deliveries from the forecast week.
+- Treat the target-week discount as a supplied scenario input. A forecast using the actual plan requires that plan to be available at prediction time.
+
+[Feature builder](outputs/COMP5064_Demo_and_Results/src/build_features.py) · [Timing tests](outputs/COMP5064_Demo_and_Results/src/test_timing.py) · [Study plan](docs/results/plan.json)
+
+## Evaluation and limitations
+
+- The target is observed unit sales. Stockouts can limit the sales recorded in the data.
+- Retailers selected the discounts in the historical data. Discount assignments were observational.
+- The historical test was inspected during development. Reported performance is a retrospective evaluation.
+- The markdown sweep measures fitted-model response. The study leaves causal sales effects and profit unestimated.
+
+The monotone constraint guarantees a flat or increasing forecast as the supplied markdown rises at fixed inputs. The constrained model recorded **72.92% WAPE**, versus **71.04%** for the paired unconstrained model. [Feature ablation figure](docs/figures/ablations.png) · [Aggregate markdown response figure](docs/figures/response.png)
+
+## Reproduce
+
+Run the commands from the repository root.
+
+| Mode | Command | Requirements |
+| --- | --- | --- |
+| Aggregate dashboard | `python portfolio_demo.py` | Python standard library |
+| Checkpoint replay | `python portfolio_demo.py --evidence /path/to/COMP5064_Evidence` | Modelling dependencies and the local evidence archive |
+| Python tests | `python -m pytest` | Repository dependencies and pytest |
+
+Replay verifies required inputs against `replay.sha256` before loading the seed-zero checkpoints. The reproduction guide lists the source checksums, feature rebuild and full training and verification commands. [Reproduction guide](docs/reproduce.md) · [Browser smoke check](tests/browser_smoke.py)
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| [`datasets/visuelle2/`](datasets/visuelle2/) | Four source CSVs and attribution |
+| [`work/final_report/`](work/final_report/) | Modelling, evaluation and replay code |
+| [`portfolio/`](portfolio/) | Dashboard HTML, CSS and JavaScript |
+| [`portfolio_demo.py`](portfolio_demo.py) | Local dashboard server |
+| [`docs/results/`](docs/results/) · [`docs/figures/`](docs/figures/) | Run-level results, study manifests and figures |
+| [`docs/materials/`](docs/materials/) | Final report and presentation |
+| [`tests/`](tests/) | Python tests and browser smoke check |
+
+## Credits and citation
+
+Project by **Khush Bhavin Maru**. The repository preserves the coursework source, with Codex assistance for portfolio packaging, documentation and dashboard development.
+
+Dataset by **Humatics Lab and Nuna Lie**. Cite Geri Skenderi, Christian Joppi, Matteo Denitto, Berniero Scarpa and Marco Cristani. *The Multi-Modal Universe of Fast-Fashion: The Visuelle 2.0 Benchmark*. CVPR Workshops, 2022, pp. 2241–2246. [Dataset and access form](https://humaticslab.github.io/forecasting/visuelle) · [Paper](https://openaccess.thecvf.com/content/CVPR2022W/CVFAD/html/Skenderi_The_Multi-Modal_Universe_of_Fast-Fashion_The_Visuelle_2.0_Benchmark_CVPRW_2022_paper.html)
