@@ -1,5 +1,9 @@
 # Retail Discount Response
 
+<!-- hosted-project-site -->
+[Open the hosted project preview](https://khushx11.github.io/RetailDiscountResponse/) · GitHub Pages
+<!-- /hosted-project-site -->
+
 **Next-week fashion sales forecasting with markdown sensitivity and historical support checks.**
 
 Project by Khush Bhavin Maru · COMP5064 / PAIML2.
