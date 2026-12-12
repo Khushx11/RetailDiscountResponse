@@ -1,7 +1,7 @@
 # Retail Discount Response
 
 <!-- hosted-project-site -->
-[Open the hosted project preview](https://khushx11-retail-discount-response.vercel.app/) · Vercel
+[Open the hosted app](https://khushx11-retail-discount-response.vercel.app/) · Original research dashboard · recorded evidence
 <!-- /hosted-project-site -->
 
 **Next-week fashion sales forecasting with markdown sensitivity and historical support checks.**
