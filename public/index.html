@@ -6,6 +6,7 @@
   <title>Retail Discount Response</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/forecast.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -60,7 +61,7 @@
     </div>
     <div id="provenance" class="provenance" aria-label="Evidence provenance"></div>
   </div>
-  <p class="reading-note">Compare forecast errors first, then check how often historical data supports each markdown. Checkpoint replay requires the local evidence archive. This site shows measured forecast errors and markdown support.</p>
+  <p class="reading-note">Compare forecast errors first, then check how often historical data supports each markdown. Run the two fitted models below on one historical case. Changes show model response, not causal impact.</p>
   <div id="error" class="notice" hidden><p role="alert">Study data unavailable · Check the local server.</p><button id="retry" type="button">Retry</button></div>
   <div id="loading" class="skeleton" role="status"><span class="sr-only">Loading study results</span><i></i><i></i><i></i></div>
 

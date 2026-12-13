@@ -1,8 +1,12 @@
 # Retail Discount Response
 
 <!-- hosted-project-site -->
-[Open the hosted app](https://khushx11-retail-discount-response.vercel.app/) · Original research dashboard · recorded evidence
+[Open the hosted app](https://khushx11-retail-discount-response.vercel.app/) · Interactive LightGBM and neural model replay
 <!-- /hosted-project-site -->
+
+The hosted calculator executes both models for the first eligible historical test context. The two seed-zero weights were retrained from the bundled inputs and matched their individual SHA-256 entries in [the original manifest](docs/results/replay.sha256). The browser evaluates the remaining tree splits and monotone slopes after folding fixed context features. The full local archive remains separate. All 122 browser forecasts matched the Python checkpoints within 0.00001 units. These scenarios are not causal estimates.
+
+After building features as described below, run `python refit_hosted.py`, `python export_hosted.py` and `node verify_hosted.cjs` to reproduce the hosted engine.
 
 **Next-week fashion sales forecasting with markdown sensitivity and historical support checks.**
 

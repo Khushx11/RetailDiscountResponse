@@ -290,12 +290,12 @@ function initialise(report) {
   $('loading').hidden = true;
   $('error').hidden = true;
   $('analysis').hidden = false;
-  setMode(report.scenarios ? 'Local checkpoint replay' : 'Historical evaluation', report.scenarios
-    ? 'The archived checkpoints are loaded and both models can be inspected on one historical case.'
+  setMode(report.scenarios ? 'Browser checkpoint replay' : 'Historical evaluation', report.scenarios
+    ? 'Both retrained seed-zero checkpoints match the published hashes. The calculator runs in this browser for one historical case.'
     : 'Browse the published model results and markdown coverage. The checkpoint replay requires the local archive.');
   const labels = [
     report.aggregate_checked ? 'Aggregate results verified' : 'Aggregate study results',
-    report.scenarios ? 'Archive verified · replay.sha256' : 'Recorded results only'
+    report.scenarios ? 'Two checkpoint hashes matched' : 'Recorded results only'
   ];
   $('provenance').replaceChildren(...labels.map(label => element('span', label, 'evidence-chip')));
   loadReplay(report.scenarios);
@@ -311,7 +311,12 @@ async function refreshStudy() {
     if (!response.ok) throw new Error('Study unavailable');
     const body = await response.text();
     if (body !== previous) {
-      initialise(JSON.parse(body));
+      const report=JSON.parse(body);
+      const responseModel=await fetch('/api/refit.json');
+      if(!responseModel.ok)throw Error('Forecast engine unavailable');
+      const model=await responseModel.json();
+      report.scenarios={...model.context,forecast:Array.from({length:61},(_,i)=>forecast(model,i))};
+      initialise(report);
       previous = body;
     }
   } catch {

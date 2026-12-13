@@ -18,3 +18,4 @@ vendor/
 /outputs/COMP5064_Demo_and_Results/models/
 /work/final_report/robust/*
 !/work/final_report/robust/*.py
+/hosted-refit/
